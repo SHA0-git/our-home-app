@@ -1,0 +1,18 @@
+{
+  "name": "主人和小狗的小家",
+  "short_name": "小家",
+  "description": "主人和小狗的小家",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#17382f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

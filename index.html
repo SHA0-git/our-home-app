@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17382f">
+  <meta name="description" content="主人和小狗的小家 PWA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="主人和小狗的小家">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>主人和小狗的小家</title>
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="hero-header">
+      <div class="title-row">
+        <div>
+          <p class="eyebrow" id="screenEyebrow">OUR HOME</p>
+          <h1 id="screenTitle">小家</h1>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="searchBtn" aria-label="搜索">⌕</button>
+          <button class="icon-button text-icon" id="moreBtn" aria-label="双人链接">链接</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-sheet">
+      <section id="homeScreen" class="screen active" aria-label="小家"></section>
+      <section id="timelineScreen" class="screen" aria-label="时间线"></section>
+      <section id="themeScreen" class="screen" aria-label="个性化"></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-screen="home">
+        <span class="nav-icon">⌂</span>
+        <span>小家</span>
+      </button>
+      <button class="nav-item" data-screen="timeline">
+        <span class="nav-icon">◷</span>
+        <span>时间线</span>
+      </button>
+      <button class="nav-item" data-screen="theme">
+        <span class="nav-icon">◎</span>
+        <span>个性化</span>
+      </button>
+    </nav>
+  </div>
+
+  <button class="floating-add" id="openComposer" aria-label="新增内容">＋</button>
+
+  <dialog id="composerDialog" class="composer">
+    <form method="dialog" class="composer-card" id="composerForm">
+      <div class="composer-head">
+        <div>
+          <p class="eyebrow dark">NEW ENTRY</p>
+          <h2>添加到小家</h2>
+        </div>
+        <button class="close-button" id="closeComposer" type="button" aria-label="关闭">×</button>
+      </div>
+      <label>
+        类型
+        <select id="entryType">
+          <option value="message">留言</option>
+          <option value="letter">长信</option>
+          <option value="plan">计划</option>
+          <option value="photo">照片</option>
+        </select>
+      </label>
+      <label>
+        标题
+        <input id="entryTitle" maxlength="40" placeholder="比如：今天想记录一句">
+      </label>
+      <label>
+        内容
+        <textarea id="entryBody" rows="5" maxlength="500" placeholder="写下想让 TA 看到的内容"></textarea>
+      </label>
+      <div class="composer-actions">
+        <button class="secondary-action" value="cancel" type="button" id="cancelComposer">取消</button>
+        <button class="primary-action" value="default" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="shareDialog" class="composer">
+    <div class="composer-card">
+      <div class="composer-head">
+        <div>
+          <p class="eyebrow dark">PAIR LINK</p>
+          <h2>双人链接</h2>
+        </div>
+        <button class="close-button" id="closeShare" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="dialog-copy">复制这个链接发给 TA。TA 打开后可以导入你当前的小家内容、主题和天气设置。</p>
+      <label>
+        邀请链接
+        <textarea id="shareLink" rows="4" readonly></textarea>
+      </label>
+      <div class="composer-actions split-actions">
+        <button class="secondary-action" id="refreshShareLink" type="button">重新生成</button>
+        <button class="primary-action" id="copyShareLink" type="button">复制链接</button>
+      </div>
+      <label>
+        导入链接或同步码
+        <textarea id="importPayload" rows="4" placeholder="把 TA 发来的链接粘贴到这里"></textarea>
+      </label>
+      <div class="composer-actions">
+        <button class="secondary-action" id="closeShareBottom" type="button">稍后</button>
+        <button class="primary-action" id="importShareLink" type="button">导入</button>
+      </div>
+      <div class="sync-panel">
+        <h3>云端手动同步</h3>
+        <p class="dialog-copy">连接 Supabase 后，你和 TA 使用同一个空间码。你点“上传到云端”，TA 点“从云端刷新”，就能同步内容。</p>
+        <label>
+          Supabase 项目 URL
+          <input id="syncUrl" placeholder="https://xxxx.supabase.co">
+        </label>
+        <label>
+          Supabase anon key
+          <textarea id="syncAnonKey" rows="3" placeholder="粘贴 anon public key"></textarea>
+        </label>
+        <label>
+          空间码
+          <input id="syncSpaceId" placeholder="例如：our-wall-2026">
+        </label>
+        <div class="composer-actions split-actions">
+          <button class="secondary-action" id="generateSpaceId" type="button">生成空间码</button>
+          <button class="primary-action" id="saveSyncSettings" type="button">保存同步设置</button>
+        </div>
+        <div class="composer-actions split-actions">
+          <button class="secondary-action" id="pullCloudSync" type="button">从云端刷新</button>
+          <button class="primary-action" id="pushCloudSync" type="button">上传到云端</button>
+        </div>
+      </div>      <p class="dialog-hint">说明：GitHub Pages 是静态网页，不能自己保存两台手机的实时共同数据。这个链接是“手动同步”。要自动双向同步，需要下一步接 Firebase 或 Supabase。</p>
+    </div>
+  </dialog>
+
+  <dialog id="weatherDialog" class="composer">
+    <div class="composer-card">
+      <div class="composer-head">
+        <div>
+          <p class="eyebrow dark">WEATHER</p>
+          <h2>天气设置</h2>
+        </div>
+        <button class="close-button" id="closeWeather" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="dialog-copy">天气只显示自己这一边。可以使用当前位置，也可以手动设置城市。</p>
+      <label>
+        城市
+        <input id="weatherCityInput" maxlength="30" placeholder="例如：杭州 / 上海 / Tokyo">
+      </label>
+      <div class="composer-actions split-actions">
+        <button class="secondary-action" id="useLocationWeather" type="button">使用当前位置</button>
+        <button class="primary-action" id="saveCityWeather" type="button">更新天气</button>
+      </div>
+      <p class="dialog-hint">天气数据来自 Open-Meteo。定位只在本机使用，不会展示给 TA。</p>
+    </div>
+  </dialog>
+
+
+  <dialog id="detailDialog" class="composer">
+    <div class="composer-card">
+      <div class="composer-head">
+        <div>
+          <p class="eyebrow dark" id="detailType">ENTRY</p>
+          <h2 id="detailTitle">记录详情</h2>
+        </div>
+        <button class="close-button" id="closeDetail" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="dialog-copy" id="detailMeta"></p>
+      <div class="detail-body" id="detailBody"></div>
+      <div class="composer-actions split-actions">
+        <button class="danger-action" id="deleteEntry" type="button">删除</button>
+        <button class="primary-action" id="closeDetailBottom" type="button">完成</button>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
